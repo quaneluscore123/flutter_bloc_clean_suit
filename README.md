@@ -64,9 +64,11 @@ https://user-images.githubusercontent.com/22645452/204954653-a704d380-0f6a-419d-
 
 ### Requirements
 
-- Dart: 3.1.0
-- Flutter SDK: 3.13.1
-- Melos: 3.1.0
+- Flutter SDK: 3.44.9 (Dart 3.12.2), managed by [FVM](https://fvm.app)
+- Melos: 6.2.0
+- GNU Make
+- JDK: 17 or 21
+- Android SDK 36, NDK 28.2.13676358
 - CocoaPods: 1.12.0
 
 ### Install
@@ -74,7 +76,10 @@ https://user-images.githubusercontent.com/22645452/204954653-a704d380-0f6a-419d-
 - WARN: If you already installed `melos` and `lefthook`, you could omit this step.
 
 - Install melos:
-    - Run `dart pub global activate melos 3.1.0`
+    - Run `dart pub global activate melos 6.2.0`
+
+- Install FVM:
+    - Run `dart pub global activate fvm`
 
 - Install lefthook (optional):
     - Run `gem install lefthook`
@@ -93,10 +98,11 @@ export PATH="$PATH:~/.gem/gems/lefthook-0.7.7/bin"
 ### Config and run app
 
 - cd to root folder of project
+- Run `fvm use`
 - Run `make gen_env`
 - Run `make sync`
 - Run `lefthook install` (optional)
-- Run & Enjoy!
+- Start an emulator, then run `make run_dev`
 
 ## Upgrade Flutter
 - Update Flutter version in:
