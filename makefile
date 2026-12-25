@@ -8,6 +8,15 @@ else
     COMMIT_CHECK_CMD=./tools/check_commit_message.sh
 endif
 
+# Use the project's FVM Flutter SDK (see .fvmrc) when it is installed.
+ifneq ($(wildcard .fvm/flutter_sdk/bin),)
+    ifeq ($(OS),Windows_NT)
+        export PATH := $(subst /,\,$(CURDIR))\.fvm\flutter_sdk\bin;$(PATH)
+    else
+        export PATH := $(CURDIR)/.fvm/flutter_sdk/bin:$(PATH)
+    endif
+endif
+
 update_app_icon:
 	cd app && flutter pub run flutter_launcher_icons:main -f app_icon/app-icon.yaml
 

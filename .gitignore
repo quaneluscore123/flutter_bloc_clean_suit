@@ -66,3 +66,6 @@ tools/gen_text_styles/output/
 env/
 .fvm/
 *.mdb
+
+# Native build cache (Android CMake)
+**/.cxx/
